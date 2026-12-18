@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    container_name: campus-life-navi-practice
+    ports:
+      - "3001:3001"
+    volumes:
+      # データベースファイルを永続化（コンテナ削除後もデータを保持）
+      - ./data:/app/data
+      # 口コミ画像ディレクトリをマウント
+      - ./frontend/assets/images/reviews:/app/frontend/assets/images/reviews
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
